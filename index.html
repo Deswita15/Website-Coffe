@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serene Brew - Coffee Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #4a4a4a;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6b7280, #4b5563);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #6b7280;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #4b5563;
+        }
+
+        /* Cart Button */
+        .cart-btn {
+            position: relative;
+            background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+            color: #4b5563;
+            border: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ef4444;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+            color: #4b5563;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.6s forwards;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        /* Menu Section */
+        .menu-section {
+            padding: 100px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6b7280, #4b5563);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            font-size: 1.2rem;
+            color: #6b7280;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .menu-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.3);
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 35px 70px rgba(0,0,0,0.15);
+        }
+
+        .menu-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .menu-card:hover .menu-image {
+            transform: scale(1.05);
+        }
+
+        .menu-content {
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .menu-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1f2937;
+        }
+
+        .menu-description {
+            color: #6b7280;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .menu-price {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #4b5563;
+            margin-bottom: 1rem;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #e5e7eb;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1.2rem;
+            color: #6b7280;
+        }
+
+        .quantity-btn:hover {
+            border-color: #4b5563;
+            color: #4b5563;
+            transform: scale(1.1);
+        }
+
+        .quantity-input {
+            width: 60px;
+            height: 40px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .add-to-cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .add-to-cart-btn.in-cart {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .cart-modal.active {
+            display: flex;
+        }
+
+        .cart-content {
+            background: white;
+            border-radius: 24px;
+            max-width: 550px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+        }
+
+        .cart-header {
+            padding: 2rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6b7280;
+            padding: 0.5rem;
+        }
+
+        .cart-items {
+            padding: 1.5rem;
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.25rem;
+        }
+
+        .cart-item-qty {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .cart-item-price {
+            font-weight: 700;
+            color: #4b5563;
+            font-size: 1.1rem;
+        }
+
+        .customer-info {
+            padding: 0 1.5rem 1.5rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .customer-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .customer-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .cart-total {
+            padding: 1.5rem;
+            background: #f8fafc;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .grand-total {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #1f2937;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            border: none;
+            padding: 1.2rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .checkout-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .checkout-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            color: #6b7280;
+        }
+
+        .empty-cart i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* About Section - CENTERED */
+        .about {
+            padding: 100px 2rem;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #4b5563;
+        }
+
+        /* Barista Panel */
+        .barista-panel {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 420px;
+            max-height: 550px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            transform: translateX(100%);
+            transition: transform 0.4s ease;
+            z-index: 1500;
+            overflow: hidden;
+        }
+
+        .barista-panel.active {
+            transform: translateX(0);
+        }
+
+        .barista-header {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 1.5rem;
+            position: sticky;
+            top: 0;
+        }
+
+        .barista-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .order-count {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .barista-orders {
+            max-height: 380px;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .barista-order {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+
+        .barista-order.completed {
+            opacity: 0.6;
+            border-color: #10b981;
+        }
+
+        .customer-name {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 0.75rem;
+        }
+
+        .order-id {
+            font-size: 0.8rem;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .order-items {
+            margin-bottom: 1rem;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.25rem;
+        }
+
+        .order-total {
+            font-weight: 700;
+            color: #1f2937;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 0.5rem;
+            margin-top: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .btn-done {
+            flex: 1;
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .btn-delete {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .barista-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+            z-index: 1600;
+            transition: all 0.3s ease;
+        }
+
+        .barista-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .barista-panel {
+                width: 100%;
+                height: 100%;
+                bottom: 0;
+                right: 0;
+                border-radius: 0;
+                max-height: none;
+            }
+
+            .barista-toggle {
+                bottom: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">Serene Brew</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <button class="cart-btn" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Serene Brew</h1>
+            <p>Nikmati kopi terbaik dalam suasana yang tenang dan nyaman</p>
+            <a href="#menu" class="cta-button">Lihat Menu</a>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <div class="section-title">
+            <h2>Our Special Menu</h2>
+            <p>Koleksi minuman kopi terbaik yang dibuat dengan cinta dan perhatian</p>
+        </div>
+        
+        <div class="menu-grid" id="menuGrid">
+            <!-- Menu items will be populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- About Section - CENTERED -->
+    <section id="about" class="about">
+        <div class="about-content">
+            <h2>Tentang Serene Brew</h2>
+            <p>Kami adalah coffee shop yang menciptakan pengalaman kopi yang menenangkan. Setiap cangkir kopi dibuat dengan biji kopi pilihan terbaik dan sentuhan cinta. Datanglah dan rasakan ketenangan dalam setiap tegukan.</p>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2 class="cart-title">Keranjang Belanja</h2>
+                <button class="close-cart" onclick="toggleCart()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="cart-items" id="cartItems"></div>
+            
+            <!-- Customer Name Input -->
+            <div class="customer-info">
+                <input type="text" class="customer-input" id="customerName" placeholder="👤 Nama Pelanggan (Wajib diisi)" maxlength="50">
+                <small style="color: #64748b; font-size: 0.85rem;">* Nama akan muncul di nota barista</small>
+            </div>
+            
+            <div class="cart-total" id="cartTotal"></div>
+        </div>
+    </div>
+
+    <!-- Barista Panel -->
+    <button class="barista-toggle" onclick="toggleBarista()">
+        <i class="fas fa-coffee"></i>
+    </button>
+    <div class="barista-panel" id="baristaPanel">
+        <div class="barista-header">
+            <div class="barista-title">Panel Barista</div>
+            <div class="order-count" id="orderCount">0 Pesanan Baru</div>
+        </div>
+        <div class="barista-orders" id="baristaOrders"></div>
+    </div>
+
+    <script>
+        // Menu Data
+        const menuItems = [
+            {
+                id: 1,
+                name: 'Americano',
+                price: 25000,
+                image: 'https://images.pexels.com/photos/6347/coffee-cup-working-happy.jpg?auto=compress&cs=tinysrgb&w=800',
+                description: 'Kopi hitam klasik dengan aroma yang kaya dan rasa yang bold. Disajikan panas atau dingin.'
+            },
+            {
+                id: 2,
+                name: 'Latte',
+                price: 32000,
+                image: 'https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=800',
+                description: 'Espresso lembut dengan susu creamy dan latte art cantik. Tekstur yang sangat halus.'
+            },
+            {
+                id: 3,
+                name: 'Cappuccino',
+                price: 30000,
+                image: 'https://images.pexels.com/photos/350478/pexels-photo-350478.jpeg?auto=compress&cs=tinysrgb&w=800',
+                description: 'Perpaduan espresso, susu hangat, dan foam tebal yang melimpah. Klasik dan otentik.'
+            },
+            {
+                id: 4,
+                name: 'Espresso',
+                price: 22000,
+                image: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                description: 'Satu shot kopi murni yang sangat kuat dengan crema keemasan yang sempurna.'
+            },
+            {
+                id: 5,
+                name: 'Frappe',
+                price: 35000,
+                image: 'https://images.pexels.com/photos/2615323/pexels-photo-2615323.jpeg?auto=compress&cs=tinysrgb&w=800',
+                description: 'Kopi blender dingin dengan whipped cream lembut di atasnya. Segar dan manis.'
+            },
+            {
+                id: 6,
+                name: 'Matcha Latte',
+                price: 38000,
+                image: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                description: 'Teh hijau Jepang kualitas premium yang dipadukan dengan susu segar yang hangat.'
+            }
+        ];
+
+        // State
+        let cart = JSON.parse(localStorage.getItem('cart')) || {};
+        let orders = JSON.parse(localStorage.getItem('orders')) || [];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderMenu();
+            updateCartCount();
+            renderCart();
+            renderBaristaOrders();
+        });
+
+        // Render Menu
+        function renderMenu() {
+            const menuGrid = document.getElementById('menuGrid');
+            menuGrid.innerHTML = menuItems.map(item => `
+                <div class="menu-card" data-id="${item.id}">
+                    <img src="${item.image}" alt="${item.name}" class="menu-image">
+                    <div class="menu-content">
+                        <h3 class="menu-title">${item.name}</h3>
+                        <p class="menu-description">${item.description}</p>
+                        <div class="menu-price">Rp ${formatRupiah(item.price)}</div>
+                        <div class="quantity-selector">
+                            <button class="quantity-btn" onclick="changeQuantity(${item.id}, -1)">-</button>
+                            <input type="number" class="quantity-input" id="qty-${item.id}" value="${cart[item.id]?.qty || 0}" min="0" onchange="updateQuantity(${item.id}, this.value)">
+                            <button class="quantity-btn" onclick="changeQuantity(${item.id}, 1)">+</button>
+                        </div>
+                        <button class="add-to-cart-btn ${cart[item.id]?.qty > 0 ? 'in-cart' : ''}" 
+                                onclick="addToCart(${item.id})">
+                            ${cart[item.id]?.qty > 0 ? '✅ Di Keranjang' : '🛒 Tambah ke Keranjang'}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Cart Functions
+        function addToCart(id) {
+            if (cart[id]) {
+                cart[id].qty += 1;
+            } else {
+                const item = menuItems.find(item => item.id === id);
+                cart[id] = { ...item, qty: 1 };
+            }
+            saveCart();
+            renderMenu();
+            updateCartCount();
+            renderCart();
+        }
+
+        function changeQuantity(id, change) {
+            const qtyInput = document.getElementById(`qty-${id}`);
+            let newQty = (cart[id]?.qty || 0) + change;
+            newQty = Math.max(0, newQty);
+            updateQuantity(id, newQty);
+        }
+
+        function updateQuantity(id, qty) {
+            qty = parseInt(qty) || 0;
+            if (qty === 0) {
+                delete cart[id];
+            } else {
+                cart[id] = { ...cart[id], qty };
+            }
+            saveCart();
+            renderMenu();
+            updateCartCount();
+            renderCart();
+        }
+
+        function saveCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        function updateCartCount() {
+            const count = Object.values(cart).reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.toggle('active');
+            renderCart();
+        }
+
+        function renderCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            const customerName = document.getElementById('customerName');
+            
+            if (Object.keys(cart).length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>Keranjang Kosong</h3>
+                        <p>Pilih menu favoritmu dari atas</p>
+                    </div>
+                `;
+                cartTotal.innerHTML = '';
+                customerName.value = '';
+                return;
+            }
+
+            cartItems.innerHTML = Object.values(cart).map(item => `
+                <div class="cart-item">
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="cart-item-info">
+                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-qty">Qty: ${item.qty}</div>
+                    </div>
+                    <div class="cart-item-price">Rp ${formatRupiah(item.price * item.qty)}</div>
+                </div>
+            `).join('');
+
+            const total = Object.values(cart).reduce((sum, item) => sum + (item.price * item.qty), 0);
+            cartTotal.innerHTML = `
+                <div class="total-row">
+                    <span>Total Item: ${Object.values(cart).reduce((sum, item) => sum + item.qty, 0)}</span>
+                    <span>${Object.keys(cart).length} Jenis</span>
+                </div>
+                <div class="total-row">
+                    <span>Total Bayar</span>
+                    <span class="grand-total">Rp ${formatRupiah(total)}</span>
+                </div>
+                <button class="checkout-btn" id="checkoutBtn" onclick="checkout()">📋 Kirim ke Barista</button>
+            `;
+        }
+
+        function formatRupiah(amount) {
+            return new Intl.NumberFormat('id-ID').format(amount);
+        }
+
+        function checkout() {
+            const customerNameInput = document.getElementById('customerName');
+            const customerName = customerNameInput.value.trim();
+            
+            if (!customerName) {
+                alert('❌ Mohon isi nama pelanggan terlebih dahulu!');
+                customerNameInput.focus();
+                return;
+            }
+
+            const orderId = 'ORD' + Date.now().toString().slice(-6);
+            const order = {
+                id: orderId,
+                customerName: customerName,
+                items: { ...cart },
+                total: Object.values(cart).reduce((sum, item) => sum + (item.price * item.qty), 0),
+                timestamp: new Date().toLocaleString('id-ID'),
+                status: 'pending'
+            };
+
+            orders.unshift(order);
+            localStorage.setItem('orders', JSON.stringify(orders));
+            
+            // Clear cart
+            cart = {};
+            saveCart();
+            
+            // Update UI
+            renderMenu();
+            updateCartCount();
+            toggleCart();
+            renderBaristaOrders();
+            
+            // Show success
+            alert(`✅ Pesanan #${orderId} untuk ${customerName} berhasil dikirim ke barista!\nTotal: Rp ${formatRupiah(order.total)}`);
+        }
+
+        // Barista Functions
+        function toggleBarista() {
+            const panel = document.getElementById('baristaPanel');
+            panel.classList.toggle('active');
+            renderBaristaOrders();
+        }
+
+        function renderBaristaOrders() {
+            const baristaOrders = document.getElementById('baristaOrders');
+            const orderCount = document.getElementById('orderCount');
+            
+            const pendingOrders = orders.filter(order => order.status !== 'completed');
+            orderCount.textContent = `${pendingOrders.length} Pesanan Baru`;
+
+            baristaOrders.innerHTML = pendingOrders.map(order => `
+                <div class="barista-order ${order.status === 'completed' ? 'completed' : ''}" data-order-id="${order.id}">
+                    <div class="customer-name">${order.customerName}</div>
+                    <div class="order-id">#${order.id}</div>
+                    <div class="order-items">
+                        ${Object.entries(order.items).map(([id, item]) => `
+                            <div class="order-item">
+                                <span>${item.name} x${item.qty}</span>
+                                <span>Rp ${formatRupiah(item.price * item.qty)}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="order-total">
+                        <span>Total:</span>
+                        <span>Rp ${formatRupiah(order.total)}</span>
+                    </div>
+                    <div class="order-actions">
+                        ${order.status === 'pending' ? `
+                            <button class="btn-done" onclick="markDone('${order.id}')">✅ Selesai</button>
+                            <button class="btn-delete" onclick="deleteOrder('${order.id}')">🗑️ Hapus</button>
+                        ` : ''}
+                    </div>
+                    <div style="font-size: 0.75rem; color: #64748b; margin-top: 0.5rem;">
+                        ${order.timestamp}
+                    </div>
+                </div>
+            `).join('') || '<div style="text-align: center; padding: 2rem; color: #94a3b8;">Tidak ada pesanan</div>';
+        }
+
+        function markDone(orderId) {
+            const order = orders.find(o => o.id === orderId);
+            if (order) {
+                order.status = 'completed';
+                localStorage.setItem('orders', JSON.stringify(orders));
+                renderBaristaOrders();
+            }
+        }
+
+        function deleteOrder(orderId) {
+            orders = orders.filter(o => o.id !== orderId);
+            localStorage.setItem('orders', JSON.stringify(orders));
+            renderBaristaOrders();
+        }
+
+        // Close modal on outside click
+        document.getElementById('cartModal').addEventListener('click', function(e) {
+            if (e.target === this) toggleCart();
+        });
+
+        // ESC key to close cart
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.getElementById('cartModal').classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
